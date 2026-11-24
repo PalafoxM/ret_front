@@ -296,10 +296,7 @@ function LoginPanel({ onLogin, onAdminLogin }) {
   const recoverPassword = async () => {
     const result = await Swal.fire({
       title: 'Recuperar contraseña',
-      text: 'Ingresa el correo electrónico con el que registraste tu establecimiento.',
-      input: 'email',
-      inputLabel: 'Correo registrado',
-      inputPlaceholder: 'nombre@ejemplo.com',
+      html: '<p class="swal-recovery-intro">Ingresa la Clave RET y el correo electrónico correspondientes a la cuenta que deseas recuperar.</p><form id="recovery-form" autocomplete="on"><label class="swal-recovery-field" for="recovery-clave"><span>Clave RET</span><input id="recovery-clave" name="username" class="swal2-input" type="text" autocomplete="username" placeholder="RET01010023" maxlength="17"></label><label class="swal-recovery-field" for="recovery-email"><span>Correo registrado</span><input id="recovery-email" name="email" class="swal2-input" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="254"></label></form>',
       confirmButtonText: 'Enviar credenciales',
       cancelButtonText: 'Cancelar',
       showCancelButton: true,
@@ -307,21 +304,26 @@ function LoginPanel({ onLogin, onAdminLogin }) {
       confirmButtonColor: '#0878b9',
       cancelButtonColor: '#617887',
       allowOutsideClick: () => !Swal.isLoading(),
-      inputValidator: (value) => {
-        const email = String(value || '').trim()
-        if (!email) return 'El correo electrónico es obligatorio'
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return 'Ingresa un correo electrónico válido'
-        return undefined
-      },
-      preConfirm: async (value) => {
+      didOpen: () => Swal.getPopup()?.querySelector('#recovery-clave')?.focus(),
+      preConfirm: async () => {
+        const popup = Swal.getPopup()
+        const clave = String(popup?.querySelector('#recovery-clave')?.value || '').trim().toUpperCase()
+        const email = String(popup?.querySelector('#recovery-email')?.value || '').trim().toLowerCase()
+        if (!/^RET\d{6,14}$/.test(clave)) {
+          Swal.showValidationMessage('Ingresa una Clave RET válida')
+          return false
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+          Swal.showValidationMessage('Ingresa un correo electrónico válido')
+          return false
+        }
         try {
           const response = await apiFetch('/api/auth/recuperar-password', {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'X-CSRF-Token': readCsrfToken() },
-            body: JSON.stringify({ email: String(value).trim().toLowerCase() }),
+            body: JSON.stringify({ clave, email }),
           })
           const payload = await response.json()
-          if (!response.ok) throw new Error()
           return payload
         } catch (error) {
           Swal.showValidationMessage(safeErrorMessage(error, 'No fue posible conectar con el servidor'))
@@ -332,8 +334,8 @@ function LoginPanel({ onLogin, onAdminLogin }) {
     if (result.isConfirmed) {
       await Swal.fire({
         icon: 'success',
-        title: 'Solicitud recibida',
-        text: 'Si el correo está registrado, recibirás instrucciones para continuar.',
+        title: 'Credenciales enviadas',
+        text: result.value?.message || 'Las nuevas credenciales fueron enviadas al correo registrado.',
         confirmButtonColor: '#0878b9',
       })
     }
