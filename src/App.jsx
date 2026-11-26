@@ -288,7 +288,6 @@ function RegistrationModal({ onClose, accountEmail = '', onRegistered }) {
 function LoginPanel({ onLogin, onAdminLogin }) {
   const rememberedUser = readRememberedIdentifier(USER_LOGIN_MEMORY_KEY)
   const rememberedAdmin = readRememberedIdentifier(ADMIN_LOGIN_MEMORY_KEY)
-  const [message, setMessage] = useState('')
   const [showRegistration, setShowRegistration] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [captchaRequired, setCaptchaRequired] = useState(() => Number(sessionStorage.getItem(RECAPTCHA_SESSION_KEY) || 0) > Date.now())
@@ -342,11 +341,24 @@ function LoginPanel({ onLogin, onAdminLogin }) {
   }
   const submit = async (event) => {
     event.preventDefault()
-    setMessage('')
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const clave = String(formData.get('clave') || '').trim().toUpperCase()
     const password = String(formData.get('password') || '')
     const remember = formData.has('remember')
+    const invalidField = clave.length < 9 || clave.length > 17 ? 'clave' : !password ? 'password' : ''
+    if (invalidField) {
+      await Swal.fire({
+        icon: 'warning',
+        title: 'Revisa tus datos de acceso',
+        text: invalidField === 'clave' ? 'Ingresa una clave RET de 9 a 17 caracteres.' : 'Ingresa tu contraseña.',
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#0878b9',
+        returnFocus: false,
+      })
+      form.elements.namedItem(invalidField)?.focus()
+      return
+    }
     try {
       const recaptchaToken = captchaRequired ? await createLoginRecaptchaToken() : ''
       const response = await apiFetch('/api/auth/login', {
@@ -371,7 +383,16 @@ function LoginPanel({ onLogin, onAdminLogin }) {
         sessionStorage.setItem(RECAPTCHA_SESSION_KEY, String(Date.now() + (15 * 60 * 1000)))
         setCaptchaRequired(true)
       }
-      setMessage(safeErrorMessage(error, 'No fue posible iniciar sesión.'))
+      const loginMessage = safeErrorMessage(error, 'Revisa tus datos e intenta nuevamente.')
+      await Swal.fire({
+        icon: 'error',
+        title: 'No fue posible iniciar sesión',
+        text: error?.captchaRequired
+          ? `${loginMessage} Este acceso está protegido por reCAPTCHA Enterprise.`
+          : loginMessage,
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#0878b9',
+      })
     }
   }
 
@@ -429,20 +450,18 @@ function LoginPanel({ onLogin, onAdminLogin }) {
       <span className="eyebrow">Portal de acceso</span>
       <h1>Registro Estatal de Turismo de Guanajuato</h1>
       <p className="intro">Ingresa tus credenciales</p>
-      <form onSubmit={submit} autoComplete="on">
+      <form onSubmit={submit} autoComplete="on" noValidate>
         <label htmlFor="clave">Clave RET</label>
         <div className="field"><span aria-hidden="true">🔑</span><input id="clave" name="clave" type="text" placeholder="RET01010023" autoComplete="username" defaultValue={rememberedUser} minLength="9" maxLength="17" required /></div>
         <div className="password-row"><label htmlFor="password">Contraseña</label><button className="text-button" type="button" onClick={recoverPassword}>Olvidé mi contraseña</button></div>
         <div className="field"><span aria-hidden="true">◇</span><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="Tu contraseña" autoComplete="current-password" required /><button className="show-password" type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShowPassword((visible) => !visible)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.75" />{showPassword && <path d="m4 4 16 16" />}</svg></button></div>
         <label className="remember"><input name="remember" type="checkbox" defaultChecked={Boolean(rememberedUser)} /><span>Recordar mis datos de acceso</span></label>
         <button className="primary-button" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
-        {captchaRequired && <small className="recaptcha-notice">Este acceso está protegido por reCAPTCHA Enterprise.</small>}
         <button className="secondary-button" type="button" onClick={() => setShowRegistration(true)}>Registrarse <span aria-hidden="true">+</span></button>
         <button className="admin-access-button" type="button" onClick={adminLogin}>Acceso administrativo</button>
         <button className="app-download-button" type="button" onClick={showAppNotice}><span aria-hidden="true">⇩</span><span><strong>Descarga la app</strong><small>Disponible muy pronto</small></span></button>
         <p className="login-contact"><span>Contacto</span><a href="tel:+524721039900">472 103 9900</a><small>Ext. 158</small></p>
         <p className="login-hours"><span>Horario de atención</span> Lunes a viernes de 8:30 a.m. a 4:00 p.m.</p>
-        {message && <p className="form-message" role="status">{message}</p>}
       </form>
     </div>
     <p className="support">¿Necesitas ayuda? <a href="mailto:soporte@ret.mx">Contacta a soporte</a></p>
