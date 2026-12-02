@@ -2304,7 +2304,7 @@ function AdminUsers() {
     try {
       const response = await apiFetch(`/api/admin/usuarios/${user.id_usr}/password`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: result.value }) })
       const payload = await response.json()
-      await Swal.fire({ icon: 'success', title: 'Contraseña actualizada', text: payload.message, confirmButtonText: 'Entendido' })
+      await Swal.fire({ icon: payload.correo_enviado === false ? 'warning' : 'success', title: 'Contraseña actualizada', text: payload.message, confirmButtonText: 'Entendido' })
       setReloadKey((current) => current + 1)
     } catch (error) {
       Swal.fire({ icon: 'error', title: 'No fue posible actualizar', text: safeErrorMessage(error, 'No fue posible cambiar la contraseña.'), confirmButtonText: 'Entendido' })
