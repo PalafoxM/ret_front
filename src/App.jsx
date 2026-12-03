@@ -1991,6 +1991,50 @@ function MyRecordsView({ onBack, onSelect }) {
   </div>
 }
 
+async function changeUserPassword() {
+  const result = await Swal.fire({
+    title: 'Cambiar contraseña',
+    html: `<form>
+      <label for="ret-current-password">Contraseña actual</label>
+      <input id="ret-current-password" class="swal2-input" type="password" autocomplete="current-password">
+      <label for="ret-new-password">Nueva contraseña</label>
+      <input id="ret-new-password" class="swal2-input" type="password" autocomplete="new-password">
+      <label for="ret-confirm-password">Confirma la nueva contraseña</label>
+      <input id="ret-confirm-password" class="swal2-input" type="password" autocomplete="new-password">
+    </form>`,
+    showCancelButton: true,
+    confirmButtonText: 'Guardar',
+    cancelButtonText: 'Cancelar',
+    showLoaderOnConfirm: true,
+    allowOutsideClick: () => !Swal.isLoading(),
+    allowEscapeKey: () => !Swal.isLoading(),
+    preConfirm: async () => {
+      const popup = Swal.getPopup()
+      const currentPassword = popup.querySelector('#ret-current-password').value
+      const password = popup.querySelector('#ret-new-password').value
+      const confirmation = popup.querySelector('#ret-confirm-password').value
+      if (!currentPassword || !password || password !== confirmation) {
+        Swal.showValidationMessage('Captura tu contraseña actual y confirma la nueva.')
+        return false
+      }
+      try {
+        await apiFetch('/api/auth/password', {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ currentPassword, password }),
+        })
+        return true
+      } catch (error) {
+        Swal.showValidationMessage(safeErrorMessage(error, 'No fue posible cambiar la contraseña.'))
+        return false
+      }
+    },
+  })
+  if (result.isConfirmed) {
+    await Swal.fire({ icon: 'success', title: 'Contraseña actualizada', confirmButtonText: 'Entendido' })
+  }
+}
+
 function AuthenticatedWizard({ user, onLogout, onUserChange }) {
   const [step, setStep] = useState(0)
   const [showRecords, setShowRecords] = useState(false)
@@ -2018,7 +2062,7 @@ function AuthenticatedWizard({ user, onLogout, onUserChange }) {
     <header className="wizard-topbar">
     
       <div className="wizard-brand"><img src={logoRet} alt="RET" /><img src={logogto} alt="Gobierno de Guanajuato" /></div>
-      <div className="wizard-header-actions"><div className="records-shortcuts"><button className="new-record-button" type="button" onClick={() => setShowNewRegistration(true)}>＋ Nuevo registro</button><button className="my-records-button" type="button" onClick={() => setShowRecords(true)}>Mis registros</button>{Number(user.aprobado) === 1 && Number(user.visible) === 1 && Number(user.en_renovacion) === 0 && <a className="btn btn-outline-primary btn-sm d-inline-flex align-items-center" href="/api/registro/cedula" target="_blank" rel="noopener noreferrer">Descargar Cédula</a>}</div><div className="wizard-user"><div><strong>{user.nombre_comercial || user.clave}</strong><span>{user.clave}</span></div><button type="button" onClick={onLogout}>Cerrar sesión</button></div></div>
+      <div className="wizard-header-actions"><div className="records-shortcuts"><button className="new-record-button" type="button" onClick={() => setShowNewRegistration(true)}>＋ Nuevo registro</button><button className="my-records-button" type="button" onClick={() => setShowRecords(true)}>Mis registros</button>{Number(user.aprobado) === 1 && Number(user.visible) === 1 && Number(user.en_renovacion) === 0 && <a className="btn btn-outline-primary btn-sm d-inline-flex align-items-center" href="/api/registro/cedula" target="_blank" rel="noopener noreferrer">Descargar Cédula</a>}</div><div className="wizard-user"><div><strong>{user.nombre_comercial || user.clave}</strong><span>{user.clave}</span></div><button type="button" onClick={changeUserPassword}>Cambiar contraseña</button><button type="button" onClick={onLogout}>Cerrar sesión</button></div></div>
     </header>
     {showRecords ? <MyRecordsView onBack={() => setShowRecords(false)} onSelect={(selected) => { setShowRecords(false); setStep(0); onUserChange(selected) }} /> : canEdit ? <div className="wizard-layout">
       <aside className="wizard-sidebar">
