@@ -813,7 +813,7 @@ const GRAPHIC_DOCUMENTS = [
   { name: 'imagen3', title: 'Imagen de las instalaciones', help: 'Fotografía adicional de las instalaciones.' },
 ]
 
-function DocumentacionGraficaStep({ onContinue, onBack }) {
+function DocumentacionGraficaStep({ onContinue, onBack, finalStep }) {
   const [metadata, setMetadata] = useState(null)
   const [selectedImages, setSelectedImages] = useState({})
   const [accepted, setAccepted] = useState(false)
@@ -871,7 +871,7 @@ function DocumentacionGraficaStep({ onContinue, onBack }) {
 
   if (!metadata) return <div className="form-loading">{message || 'Cargando documentación gráfica…'}</div>
   return <div className="general-form graphic-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button>{!finalStep && <button type="button" onClick={onContinue}>Siguiente →</button>}</div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>60% completado</strong></div><p>Adjunta imágenes PNG o JPG, de máximo 20 MB y con resolución máxima de 5000 × 5000 píxeles.</p></div>
     <FormSection icon="🖼️" title="Documentación Gráfica">
       <div className="graphic-list">{GRAPHIC_DOCUMENTS.map((document) => {
@@ -936,7 +936,7 @@ function HospedajeStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de hospedaje…'}</div>
   return <div className="general-form lodging-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Los campos marcados como obligatorios deben capturarse antes de continuar.</p></div>
     <FormSection icon="🏨" title="Hospedaje">
       <div className="general-grid">
@@ -995,7 +995,7 @@ function AgenciaStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de agencia de viajes…'}</div>
   return <div className="general-form agency-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la clasificación comercial de la agencia antes de continuar.</p></div>
     <FormSection icon="✈️" title="Agencia de Viajes">
       <div className="general-grid">
@@ -1052,7 +1052,7 @@ function GuiaStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de guía de turistas…'}</div>
   return <div className="general-form guide-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la clasificación, especialidades e idiomas del guía.</p></div>
     <FormSection icon="🧭" title="Clasificación del Guía">
       <div className="general-grid">
@@ -1096,7 +1096,7 @@ function PromotoresStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de operador de eventos…'}</div>
   return <div className="general-form promoter-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la información operativa y los convenios del establecimiento.</p></div>
     <FormSection icon="🎪" title="Operador y Organizador de Eventos">
       <div className="general-grid">
@@ -1147,7 +1147,7 @@ function RestaurantesStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de alimentos y bebidas…'}</div>
   return <div className="general-form restaurant-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la operación, capacidad y clasificación del establecimiento.</p></div>
     <FormSection icon="🍽️" title="Servicios de Alimentos y Bebidas">
       <div className="general-grid">
@@ -1221,7 +1221,7 @@ function GolfStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de campo de golf…'}</div>
   return <div className="general-form golf-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura las características, servicios y medios de pago del campo.</p></div>
     <FormSection icon="⛳" title="Campo de Golf">
       <div className="general-grid">
@@ -1279,7 +1279,7 @@ function ArteStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de arte popular…'}</div>
   return <div className="general-form art-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Describe el tipo de arte o producto y la modalidad de operación.</p></div>
     <FormSection icon="🏺" title="Arte Popular y Productos">
       <p className="section-instruction">Selecciona al menos un tipo de establecimiento.</p>
@@ -1374,7 +1374,7 @@ function ArrendadoraStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de arrendamiento de autos…'}</div>
   return <div className="general-form rental-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura las unidades, permisos, características y servicios de la arrendadora.</p></div>
     <FormSection icon="🚗" title="Arrendamiento de Autos">
       <div className="general-grid">
@@ -1471,7 +1471,7 @@ function ParquesStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de espacios turísticos…'}</div>
   return <div className="general-form parks-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la capacidad, los servicios adicionales y las formas de pago del establecimiento.</p></div>
     <FormSection icon="🎡" title="Empresas Operadoras de Espacios Turísticos">
       <div className="general-grid"><label>Capacidad máxima del lugar *<input {...field('capacidad')} maxLength="10" required placeholder="Ej. 5000" /></label></div>
@@ -1519,7 +1519,7 @@ function AuxTuristicoStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de operador turístico…'}</div>
   return <div className="general-form tour-operator-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Indica los turnos y el horario en que opera el establecimiento.</p></div>
     <FormSection icon="🧭" title="Operador Turístico">
       <p className="section-instruction">Selecciona al menos un turno de operación.</p>
@@ -1584,7 +1584,7 @@ function BalneariosStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de balnearios…'}</div>
   return <div className="general-form water-park-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura los horarios, instalaciones, promoción y servicios del establecimiento.</p></div>
     <FormSection icon="🌊" title="Balnearios y/o Parques Acuáticos">
       <p className="section-instruction">Selecciona al menos un horario.</p><div className="lodging-options">{WATER_PARK_SCHEDULES.map(checkbox)}</div>
@@ -1650,7 +1650,7 @@ function CapacitacionStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de capacitación turística…'}</div>
   return <div className="general-form training-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la información académica, servicios y formas de pago.</p></div>
     <FormSection icon="🎓" title="Capacitación Turística">
       <div className="general-grid">
@@ -1724,7 +1724,7 @@ function DeporteStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de deporte y recreación…'}</div>
   return <div className="general-form sport-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura las actividades, servicios y especies relacionadas con el establecimiento.</p></div>
     <FormSection icon="🏃" title="Deporte y Recreación"><p className="section-instruction">Selecciona al menos una modalidad.</p><div className="lodging-options">{SPORT_TYPES.map(checkbox)}</div><div className="general-grid"><label className="wide">Detallar la Actividad *<textarea {...field('detalle')} maxLength="5000" rows="4" required /></label><label>Superficie (hectáreas) *<input {...field('superficie')} inputMode="decimal" maxLength="10" required /></label><label>No. de personas que imparten la capacitación en los planteles *<input {...field('nopersonas')} inputMode="numeric" maxLength="10" required /></label></div></FormSection>
     <FormSection icon="🏅" title="Servicios"><div className="lodging-options">{SPORT_SERVICES.map(checkbox)}</div><div className="general-grid"><label className="wide">Otro, ¿Cuál?<textarea {...field('otrostxt')} maxLength="5000" rows="3" /></label></div></FormSection>
@@ -1775,7 +1775,7 @@ function SpaStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de SPA…'}</div>
   return <div className="general-form spa-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura el horario, los servicios de bienestar y las formas de pago.</p></div>
     <FormSection icon="🧖" title="Centro de Bienestar / SPA"><div className="general-grid"><label className="wide">Horario de servicio *<input {...field('horario')} maxLength="120" required placeholder="Ej. Lunes a domingo de 09:00 a 20:00" /></label></div></FormSection>
     <FormSection icon="✨" title="Servicios"><p className="section-instruction">Selecciona al menos un servicio.</p><div className="lodging-options">{SPA_SERVICES.map(checkbox)}</div><div className="general-grid"><label className="wide">Otro, ¿Cuál?<textarea {...field('serv_otro')} maxLength="5000" rows="3" /></label></div></FormSection>
@@ -1825,7 +1825,7 @@ function RecintoStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de recintos…'}</div>
   return <div className="general-form venue-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la modalidad, horario, servicios y formas de pago del recinto.</p></div>
     <FormSection icon="🎙️" title="Recintos y Salones para Eventos"><div className="general-grid"><label>Horario de servicio *<input {...field('horario')} maxLength="120" required /></label><label>Modalidad *<SearchableSelect {...field('modalidad')} required><option value="">Elegir opción…</option><option value="Centros de Congresos y Exposiciones">Centros de Congresos y Exposiciones</option><option value="Congresos y Exposiciones en Hotel">Congresos y Exposiciones en Hotel</option></SearchableSelect></label></div></FormSection>
     <FormSection icon="✓" title="Servicios"><p className="section-instruction">Selecciona al menos un servicio.</p><div className="lodging-options">{VENUE_SERVICES.map(checkbox)}</div></FormSection>
@@ -1866,7 +1866,7 @@ function HospedajeDigitalStep({ onContinue, onBack }) {
   }
   if (!data) return <div className="form-loading">{message || 'Cargando formulario de hospedaje digital…'}</div>
   return <div className="general-form digital-lodging-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" onClick={onContinue}>Siguiente →</button></div>
+    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button></div>
     <div className="legal-intro"><div><span className="eyebrow">Paso en curso</span><strong>80% completado</strong></div><p>Captura la oferta de alojamiento, plataformas, servicios y seguridad.</p></div>
     <FormSection icon="🏠" title="Hospedaje mediante Plataformas Digitales"><div className="general-grid"><label>Tipo de Alojamiento *<SearchableSelect {...field('categoria')} required><option value="">Elegir opción…</option><option value="1">Alojamiento completo</option><option value="2">Habitación privada</option><option value="3">Habitación compartida</option></SearchableSelect></label><label>Alojamiento que se ofrece *<input {...field('establecimiento')} maxLength="50" required /></label><label>Número de Habitaciones *<input {...field('cuartos')} type="number" min="1" max="999" required /></label><label>Número de camas que pueden utilizar los huéspedes *<input {...field('pisos')} type="number" min="1" max="99" required /></label></div></FormSection>
     <FormSection icon="📱" title="Plataformas Digitales"><div className="lodging-options">{DIGITAL_PLATFORMS.map(checkbox)}</div><div className="general-grid"><label className="wide">Otra, ¿Cuál?<input {...field('otradigital')} maxLength="50" /></label></div></FormSection>
@@ -1879,58 +1879,7 @@ function HospedajeDigitalStep({ onContinue, onBack }) {
   </div>
 }
 
-function StarRating({ name, value, onChange, lowLabel, highLabel }) {
-  return <fieldset className="rating-field">
-    <legend>{name}</legend>
-    <div className="star-rating" role="radiogroup" aria-label={name}>{[5, 4, 3, 2, 1].map((score) => <label key={score} title={`${score} de 5 estrellas`}>
-      <input type="radio" name={name} value={score} checked={value === score} onChange={() => onChange(score)} required />
-      <span aria-hidden="true">★</span><span className="sr-only">{score} de 5 estrellas</span>
-    </label>)}</div>
-    <small>1 estrella: {lowLabel} · 5 estrellas: {highLabel}</small>
-  </fieldset>
-}
-
-function ExperienciaStep({ onBack, onComplete }) {
-  const [utility, setUtility] = useState(0)
-  const [navigation, setNavigation] = useState(0)
-  const [information, setInformation] = useState('')
-  const [message, setMessage] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const save = async (form) => {
-    if (form && !form.reportValidity()) return
-    if (!utility || !navigation) { setMessage('Selecciona una calificación en las dos preguntas.'); return }
-    setSaving(true); setMessage('')
-    try {
-      const response = await apiFetch('/api/form/encuesta', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'X-CSRF-Token': readCsrfToken() },
-        body: JSON.stringify({ fue_utilidad: utility, facil_navegacion: navigation, gustaria: information }),
-      })
-      await response.json()
-      if (!response.ok) throw new Error()
-      setSubmitted(true)
-      onComplete()
-    } catch (error) {
-      setMessage(safeErrorMessage(error, 'No fue posible guardar la encuesta.'))
-    } finally { setSaving(false) }
-  }
-  return <div className="general-form experience-form">
-    <div className="technical-nav"><button type="button" onClick={onBack}>← Anterior</button><button type="button" disabled aria-disabled="true">Último paso</button></div>
-    <div className="legal-intro"><div><span className="eyebrow">Paso final</span><strong>100% completado</strong></div><p>Tu respuesta es anónima y nos ayuda a mejorar la experiencia del registro.</p></div>
-    <FormSection icon="★" title="Cuéntanos tu experiencia">
-      <div className="experience-questions">
-        <StarRating name="¿Te fue de utilidad la información?" value={utility} onChange={setUtility} lowLabel="poco útil" highLabel="muy útil" />
-        <StarRating name="¿Fue fácil navegar en esta página?" value={navigation} onChange={setNavigation} lowLabel="difícil" highLabel="muy fácil" />
-        <label className="experience-comment">3. ¿Qué información te gustaría conocer?<textarea value={information} onChange={(event) => setInformation(event.target.value)} maxLength="2000" rows="5" placeholder="Escribe tu respuesta (opcional)" /><small>{information.length}/2000 caracteres</small></label>
-      </div>
-    </FormSection>
-    {message && <p className="general-message" role="status">{message}</p>}
-    <button className="save-general" type="button" disabled={saving || submitted} onClick={(event) => save(event.currentTarget.form)}>{saving ? 'Enviando respuesta…' : submitted ? 'Registro completado' : 'Finalizar registro'} <span>✓</span></button>
-  </div>
-}
-
-const WIZARD_STEPS = ['Datos generales', 'Datos técnicos', 'Datos legales', 'Documentación gráfica', 'Formulario de Hospedaje', 'Experiencia']
+const WIZARD_STEPS = ['Datos generales', 'Datos técnicos', 'Datos legales', 'Documentación gráfica', 'Formulario de Hospedaje']
 
 function MyRecordsView({ onBack, onSelect }) {
   const [records, setRecords] = useState(null)
@@ -2047,7 +1996,7 @@ function AuthenticatedWizard({ user, onLogout, onUserChange }) {
     : giroStepNames[Number(user.giro)]
       ? WIZARD_STEPS.map((label, index) => index === 4 ? giroStepNames[Number(user.giro)] : label)
       : WIZARD_STEPS
-  const experienceStep = skipsGiroForm ? 4 : 5
+  const finishRegistration = () => setShowRecords(true)
   const continueWithNewRegistration = async (registration) => {
     const response = await apiFetch(`/api/mis-registros/${encodeURIComponent(registration.clave)}/seleccionar`, { method: 'POST', headers: { 'X-CSRF-Token': readCsrfToken() } })
     const result = await response.json()
@@ -2078,24 +2027,23 @@ function AuthenticatedWizard({ user, onLogout, onUserChange }) {
           {step === 0 && <DatosGeneralesStep user={user} onContinue={() => setStep(1)} />}
           {step === 1 && <DatosTecnicosStep onBack={() => setStep(0)} onContinue={() => setStep(2)} />}
           {step === 2 && <DatosLegalesStep onBack={() => setStep(1)} onContinue={() => setStep(3)} />}
-          {step === 3 && <DocumentacionGraficaStep onBack={() => setStep(2)} onContinue={() => setStep(4)} />}
-          {step === 4 && Number(user.giro) === 1 && <HospedajeStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 2 && <AgenciaStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 3 && <GuiaStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 4 && <PromotoresStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 5 && <RestaurantesStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 6 && <GolfStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 7 && <ArteStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 9 && <ArrendadoraStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 10 && <ParquesStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 11 && <AuxTuristicoStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 12 && <BalneariosStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 13 && <CapacitacionStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 14 && <DeporteStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 15 && <SpaStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 16 && <RecintoStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === 4 && Number(user.giro) === 17 && <HospedajeDigitalStep onBack={() => setStep(3)} onContinue={() => setStep(5)} />}
-          {step === experienceStep && <ExperienciaStep onBack={() => setStep(skipsGiroForm ? 3 : 4)} onComplete={() => setShowRecords(true)} />}
+          {step === 3 && <DocumentacionGraficaStep onBack={() => setStep(2)} onContinue={skipsGiroForm ? finishRegistration : () => setStep(4)} finalStep={skipsGiroForm} />}
+          {step === 4 && Number(user.giro) === 1 && <HospedajeStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 2 && <AgenciaStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 3 && <GuiaStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 4 && <PromotoresStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 5 && <RestaurantesStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 6 && <GolfStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 7 && <ArteStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 9 && <ArrendadoraStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 10 && <ParquesStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 11 && <AuxTuristicoStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 12 && <BalneariosStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 13 && <CapacitacionStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 14 && <DeporteStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 15 && <SpaStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 16 && <RecintoStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
+          {step === 4 && Number(user.giro) === 17 && <HospedajeDigitalStep onBack={() => setStep(3)} onContinue={finishRegistration} />}
         </form>
       </section>
     </div> : <section className="editing-locked" aria-labelledby="editing-locked-title">
